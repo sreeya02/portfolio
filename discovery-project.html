@@ -39,8 +39,8 @@
       <p class="muted" style="font-size:1.15rem;max-width:720px">I simulated an audio amplifier in LTspice, then soldered the real thing by hand for the first time.</p>
     </section>
 
-    <div class="photo case-cover" data-ph="discovery-cover.jpg">
-      <img src="discovery-cover.jpg" alt="Finished LM386 amplifier board with volume knob, pink 3.5 mm audio jack, and red power LED" style="object-position:50% 58%" onerror="this.remove()">
+    <div class="photo case-cover" data-ph="images/discovery-cover.jpg">
+      <img src="images/discovery-cover.jpg" alt="Finished LM386 amplifier board with volume knob, pink 3.5 mm audio jack, and red power LED" style="object-position:50% 58%" onerror="this.remove()">
     </div>
 
     <div class="case">
@@ -58,18 +58,18 @@
 
         <h2 id="idea">The idea</h2>
         <p>I wanted to build an audio amplifier, the kind of circuit that takes the tiny signal coming out of your phone and makes it strong enough to play through a speaker. My plan was pretty big: simulate it in LTspice, prototype it, design my own PCB in KiCad, solder it, and then test it with lab equipment.</p>
-        <p>Honestly, I didn't care about making a great-sounding amp. I wanted to go through the whole process an engineer goes through: simulate something, build it, and see if the real thing matches. Most of what I'd done so far was on a screen. In Silicon Jackets I've been designing circuits in Cadence, including a differential amplifier, so I really wanted to build one I could actually hold.</p>
+        <p>I wanted to go through the whole process an engineer goes through: simulate something, build it, and see if the real thing matches. Most of what I'd done so far was on a screen. In Silicon Jackets I've been designing circuits in Cadence, including a differential amplifier, so I really wanted to build one I could actually hold.</p>
 
         <h2 id="pivot">The pivot</h2>
-        <p>That plan didn't fully happen. I fell behind on my timeline, and by late November there was no way I could design and order a custom PCB in time. When I got my pitch approved, my instructor told me to find a point where I'd still learn a real skill even if I couldn't finish everything, so that's what I did.</p>
+        <p>When I got my pitch approved, my instructor told me to find a point where I'd still learn a real skill even if I couldn't finish everything. After that feedback, I decided to scale my project down and leave out the custom PCB.</p>
         <p>I went to the Hive to get an LM386 chip, but they were out of stock. So I ordered an LM386 solder kit instead. It comes with the board already made, but I still had to solder every part on myself. That way I kept the two things I cared about most: the simulation and learning to solder.</p>
 
         <h2 id="simulation">Simulation</h2>
         <p>Before touching a soldering iron, I built the circuit in <b>LTspice</b> using the reference circuit from the LM386 datasheet. The first problem was that LTspice doesn't come with an LM386 model, so I made a simplified one from the resistor values inside the chip that the datasheet lists. Then I drew the whole schematic myself and used an 8&nbsp;Ω resistor to act as the speaker.</p>
 
         <figure>
-          <div class="photo contain" style="aspect-ratio:924/679;background:#c0c0c0" data-ph="ltspice-schematic.png">
-            <img src="ltspice-schematic.png" alt="LTspice schematic of the LM386 amplifier circuit" onerror="this.remove()">
+          <div class="photo contain" style="aspect-ratio:924/679;background:#c0c0c0" data-ph="images/ltspice-schematic.png">
+            <img src="images/ltspice-schematic.png" alt="LTspice schematic of the LM386 amplifier circuit" onerror="this.remove()">
           </div>
           <figcaption><b>Fig. 1</b> — My LM386 schematic in LTspice. C2 is the 10 µF gain capacitor and R2 stands in for the speaker.</figcaption>
         </figure>
@@ -85,8 +85,8 @@
         </table>
 
         <figure>
-          <div class="photo contain" style="aspect-ratio:1918/1083;background:#000" data-ph="ltspice-gain.png">
-            <img src="ltspice-gain.png" alt="LTspice waveforms comparing output at gain 20 and gain 200" onerror="this.remove()">
+          <div class="photo contain" style="aspect-ratio:1918/1083;background:#000" data-ph="images/ltspice-gain.png">
+            <img src="images/ltspice-gain.png" alt="LTspice waveforms comparing output at gain 20 and gain 200" onerror="this.remove()">
           </div>
           <figcaption><b>Fig. 2</b> — The small blue wave is gain 20 and the big one is gain 200. The green input is so small it looks almost flat.</figcaption>
         </figure>
@@ -95,22 +95,22 @@
         <p>Then I wanted to see what happens when you push it too hard. At a 60&nbsp;mV input, the tops and bottoms of the wave got chopped off. That's <b>clipping</b>. On a 9&nbsp;V battery the output can only swing between about 0.8&nbsp;V and 7.6&nbsp;V, and the gain dropped to 115. I also noticed the output always sat at 4.5&nbsp;V, exactly half the battery, which gives the signal room to go both up and down.</p>
 
         <figure>
-          <div class="photo contain" style="aspect-ratio:1918/1083;background:#000" data-ph="ltspice-clipping.png">
-            <img src="ltspice-clipping.png" alt="LTspice waveform showing the output clipping at a 60 mV input" onerror="this.remove()">
+          <div class="photo contain" style="aspect-ratio:1918/1083;background:#000" data-ph="images/ltspice-clipping.png">
+            <img src="images/ltspice-clipping.png" alt="LTspice waveform showing the output clipping at a 60 mV input" onerror="this.remove()">
           </div>
           <figcaption><b>Fig. 3</b> — Inputs of 10, 20 and 60 mV. At 60 mV the red output flattens out at the top and bottom.</figcaption>
         </figure>
 
         <div class="two-up">
           <figure>
-            <div class="photo contain" style="aspect-ratio:532/376;background:#fff" data-ph="ltspice-gain-log.png">
-              <img src="ltspice-gain-log.png" alt="LTspice measurement log showing gains of 19.93 and 194.82" onerror="this.remove()">
+            <div class="photo contain" style="aspect-ratio:532/376;background:#fff" data-ph="images/ltspice-gain-log.png">
+              <img src="images/ltspice-gain-log.png" alt="LTspice measurement log showing gains of 19.93 and 194.82" onerror="this.remove()">
             </div>
             <figcaption><b>Fig. 4</b> — My measurement results for both gain settings.</figcaption>
           </figure>
           <figure>
-            <div class="photo contain" style="aspect-ratio:537/580;background:#fff" data-ph="ltspice-kit-log.png">
-              <img src="ltspice-kit-log.png" alt="LTspice measurement log showing gain falling to 115 at 60 mV and output DC at 4.5 V" onerror="this.remove()">
+            <div class="photo contain" style="aspect-ratio:537/580;background:#fff" data-ph="images/ltspice-kit-log.png">
+              <img src="images/ltspice-kit-log.png" alt="LTspice measurement log showing gain falling to 115 at 60 mV and output DC at 4.5 V" onerror="this.remove()">
             </div>
             <figcaption><b>Fig. 5</b> — Gain stays at 195 until clipping at 60 mV drops it to 115.</figcaption>
           </figure>
@@ -119,8 +119,8 @@
         <p>Last, I ran a frequency sweep. The gain is flat across most of what you can hear, but the bass drops off below about 80&nbsp;Hz because the output capacitor and the speaker act like a high-pass filter. My kit uses a smaller capacitor (100&nbsp;µF instead of 250&nbsp;µF), so the real board cuts off around 200&nbsp;Hz and loses even more bass. I also saw that turning the gain up makes the bandwidth smaller.</p>
 
         <figure>
-          <div class="photo contain" style="aspect-ratio:1918/1126;background:#000" data-ph="ltspice-frequency.png">
-            <img src="ltspice-frequency.png" alt="LTspice frequency response of the LM386 amplifier" onerror="this.remove()">
+          <div class="photo contain" style="aspect-ratio:1918/1126;background:#000" data-ph="images/ltspice-frequency.png">
+            <img src="images/ltspice-frequency.png" alt="LTspice frequency response of the LM386 amplifier" onerror="this.remove()">
           </div>
           <figcaption><b>Fig. 6</b> — Frequency response at gain 20 (green) and gain 200 (blue).</figcaption>
         </figure>
@@ -129,8 +129,8 @@
         <p>Then it was time to actually solder. I worked at the Hive with a Weller iron, a vise to hold the board, and tweezers. I had never soldered before, so my first few joints were rough. Some were dull blobs that didn't really stick to the pad, and I had to reheat them. After a while I got the hang of it: touch the iron to the pad and the leg at the same time, then feed in the solder so it flows into a little shiny cone.</p>
 
         <figure>
-          <div class="photo" style="aspect-ratio:1/1" data-ph="discovery-soldering.jpg">
-            <img src="discovery-soldering.jpg" alt="Soldering iron tip touching a joint on the back of the green circuit board, held in a vise" style="object-position:50% 48%" onerror="this.remove()">
+          <div class="photo" style="aspect-ratio:1/1" data-ph="images/discovery-soldering.jpg">
+            <img src="images/discovery-soldering.jpg" alt="Soldering iron tip touching a joint on the back of the green circuit board, held in a vise" style="object-position:50% 48%" onerror="this.remove()">
           </div>
           <figcaption><b>Fig. 7</b> — Soldering the chip's pins on the back of the board.</figcaption>
         </figure>
@@ -139,29 +139,30 @@
 
         <div class="two-up">
           <figure>
-            <div class="photo" style="aspect-ratio:3/4" data-ph="discovery-station.jpg">
-              <img src="discovery-station.jpg" alt="Weller soldering station with iron in its stand, brass tip cleaner, tweezers, and blue helping-hands arms" onerror="this.remove()">
+            <div class="photo" style="aspect-ratio:3/4" data-ph="images/discovery-station.jpg">
+              <img src="images/discovery-station.jpg" alt="Weller soldering station with iron in its stand, brass tip cleaner, tweezers, and blue helping-hands arms" onerror="this.remove()">
             </div>
             <figcaption><b>Fig. 8</b> — My soldering station at the Hive.</figcaption>
           </figure>
           <figure>
-            <div class="photo" style="aspect-ratio:3/4" data-ph="discovery-wired.jpg">
-              <img src="discovery-wired.jpg" alt="Assembled amplifier board with red and black wires soldered to the power and speaker terminals" onerror="this.remove()">
+            <div class="photo" style="aspect-ratio:3/4" data-ph="images/discovery-wired.jpg">
+              <img src="images/discovery-wired.jpg" alt="Assembled amplifier board with red and black wires soldered to the power and speaker terminals" onerror="this.remove()">
             </div>
             <figcaption><b>Fig. 9</b> — All the parts on, with the battery and speaker wires soldered in.</figcaption>
           </figure>
         </div>
 
         <h2 id="challenges">Successes &amp; challenges</h2>
-        <p>The biggest challenge was time. Falling behind meant giving up the custom PCB, and then the Hive didn't have the chip, so I had to change plans twice. It was frustrating, but it taught me to focus on the parts of a project I'd actually learn the most from instead of trying to do everything.</p>
+        <p>The biggest challenge was changing plans. Scaling down meant giving up the custom PCB, and then the Hive didn't have the chip, so I had to adjust twice. It was frustrating, but it taught me to focus on the parts of a project I'd actually learn the most from instead of trying to do everything.</p>
         <p>Soldering was the other challenge, just because it was completely new to me. Getting a clean joint without too little or too much solder took practice, especially on the chip's pins, which are really close together.</p>
-        <p>The best moment was connecting the 9&nbsp;V battery and seeing the red LED turn on. That meant the board was getting power and the amplifier worked. After weeks of only seeing this circuit as lines and waveforms in LTspice, it was really satisfying to see something I built with my own hands actually work.</p>
+        <p>The best moment was connecting the 9&nbsp;V battery and seeing the red LED turn on. That meant the board was getting power. After weeks of only seeing this circuit as lines and waveforms in LTspice, it was really exciting to see something I built with my own hands come to life.</p>
+        <p>Then the board started smoking, so I disconnected the battery right away and stopped there. Smoke usually means too much current is flowing somewhere it shouldn't, like a capacitor in backwards or a solder bridge shorting two pins. It wasn't the ending I wanted, but it showed me why the guides say to check every joint and every part's direction before powering a board for the first time.</p>
 
         <figure>
-          <div class="photo" style="aspect-ratio:1/1" data-ph="discovery-test.jpg">
-            <img src="discovery-test.jpg" alt="Amplifier board connected to a 9V Duracell battery and a small black speaker" style="object-position:50% 55%" onerror="this.remove()">
+          <div class="photo" style="aspect-ratio:1/1" data-ph="images/discovery-test.jpg">
+            <img src="images/discovery-test.jpg" alt="Amplifier board connected to a 9V Duracell battery and a small black speaker" style="object-position:50% 55%" onerror="this.remove()">
           </div>
-          <figcaption><b>Fig. 10</b> — Hooking up the 9 V battery and speaker. The LED turned on and the amplifier worked.</figcaption>
+          <figcaption><b>Fig. 10</b> — Hooking up the 9 V battery and speaker. The LED turned on, but the board started smoking soon after.</figcaption>
         </figure>
 
         <h2 id="skills">ECE skills gained</h2>
@@ -176,7 +177,7 @@
 
         <h2 id="reflection">Final thoughts</h2>
         <p>This project showed me how simulation and building actually connect. Because I'd already simulated the circuit, I knew what every part on the board was doing before I soldered it. Then building it made all those numbers feel real. If I did it again, I'd start earlier and order parts sooner so I could keep the custom PCB in the plan.</p>
-        <p>It made me even more interested in circuit design. Next, I want to finish what I originally pitched: design my own board in KiCad, and measure the real amplifier on an oscilloscope to see how close it gets to my simulated gain of 194.8.</p>
+        <p>It made me even more interested in circuit design. Next, I want to figure out what caused the smoke by checking each joint and part direction, then get the amplifier playing sound and measure it on an oscilloscope to compare with my simulated gain of 194.8. After that, I'd love to finish what I originally pitched and design my own board in KiCad.</p>
 
         <p style="margin-top:40px"><a class="btn solid" href="index.html#projects">← Back to all projects</a></p>
       </article>
